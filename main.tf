@@ -59,11 +59,11 @@ resource "google_compute_instance" "default" {
     ]
 
   }
-# params{
-#   resource_manager_tags = {
-#     "tagKeys/281480412759198": "tagValues/281483498643520"
-#   }
-# }
+  # params{
+  #   resource_manager_tags = {
+  #     "tagKeys/281480412759198": "tagValues/281483498643520"
+  #   }
+  # }
 
 }
 
@@ -145,10 +145,7 @@ data "google_project" "service_project" {
 # is why the damage was invisible. Mirrors the fix already shipped in
 # cloud-storage-bucket (google_project_iam_member.network_binding5).
 resource "google_project_iam_member" "network_binding2" {
-  for_each = toset([
-    "serviceAccount:service-${data.google_project.service_project.number}@compute-system.iam.gserviceaccount.com",
-  ])
   project = var.project_id
   role    = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  member  = each.value
+  member  = "serviceAccount:service-${data.google_project.service_project.number}@compute-system.iam.gserviceaccount.com"
 }

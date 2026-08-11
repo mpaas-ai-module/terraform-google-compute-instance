@@ -80,7 +80,7 @@ variable "tags" {
   type        = list(string)
   description = "A list of network tags to attach to the instance."
   default     = []
-  
+
 }
 variable "labels" {
   type        = map(string)
