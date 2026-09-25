@@ -61,8 +61,8 @@ resource "google_compute_instance" "default" {
 
   metadata = {
     enable-oslogin             = var.enable_oslogin
-    windows-startup-script-ps1 = var.is_os_linux ? null : templatefile("${path.module}/windows_startup_script.tpl", {})
-    startup-script             = var.is_os_linux ? templatefile("${path.module}/linux_startup_script.tpl", {}) : null
+    # windows-startup-script-ps1 = var.is_os_linux ? null : templatefile("${path.module}/windows_startup_script.tpl", {})
+    # startup-script             = var.is_os_linux ? templatefile("${path.module}/linux_startup_script.tpl", {}) : null
   }
 
   network_interface {
