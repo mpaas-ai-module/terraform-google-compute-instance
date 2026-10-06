@@ -22,7 +22,8 @@ resource "time_sleep" "wait_for_compute_sa" {
 }
 
 resource "google_kms_crypto_key_iam_member" "compute_cmek" {
-  crypto_key_id = "projects/${var.project_id}/locations/${var.compute_address_region}/keyRings/${var.project_id}/cryptoKeys/${data.google_project.current.name}-key"
+  # crypto_key_id = "projects/${var.project_id}/locations/${var.compute_address_region}/keyRings/${var.project_id}/cryptoKeys/${data.google_project.current.name}-key"
+  crypto_key_id = var.kms_key_self_link
   role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
   member        = "serviceAccount:service-${data.google_project.current.number}@compute-system.iam.gserviceaccount.com"
 
@@ -51,7 +52,8 @@ resource "google_compute_instance" "default" {
 
   boot_disk {
     source            = google_compute_disk.boot_disk[count.index].id
-    kms_key_self_link = "projects/${var.project_id}/locations/${var.compute_address_region}/keyRings/${var.project_id}/cryptoKeys/${data.google_project.current.name}-key"
+    # kms_key_self_link = "projects/${var.project_id}/locations/${var.compute_address_region}/keyRings/${var.project_id}/cryptoKeys/${data.google_project.current.name}-key"
+    kms_key_self_link = var.kms_key_self_link
   }
   depends_on = [
     google_kms_crypto_key_iam_member.compute_cmek
@@ -120,7 +122,8 @@ resource "google_compute_disk" "boot_disk" {
   zone    = var.zone
 
   disk_encryption_key {
-    kms_key_self_link = "projects/${var.project_id}/locations/${var.compute_address_region}/keyRings/${var.project_id}/cryptoKeys/${data.google_project.current.name}-key"
+    # kms_key_self_link = "projects/${var.project_id}/locations/${var.compute_address_region}/keyRings/${var.project_id}/cryptoKeys/${data.google_project.current.name}-key"
+    kms_key_self_link = var.kms_key_self_link
   }
 
   depends_on = [
@@ -137,7 +140,8 @@ resource "google_compute_disk" "additional_disk" {
   zone    = var.zone
 
   disk_encryption_key {
-    kms_key_self_link = "projects/${var.project_id}/locations/${var.compute_address_region}/keyRings/${var.project_id}/cryptoKeys/${data.google_project.current.name}-key"
+    # kms_key_self_link = "projects/${var.project_id}/locations/${var.compute_address_region}/keyRings/${var.project_id}/cryptoKeys/${data.google_project.current.name}-key"
+    kms_key_self_link = var.kms_key_self_link
   }
 
   lifecycle {

@@ -139,3 +139,7 @@ variable "disk_size" {
   type        = number
   description = "The addtnl_disk_size of the VM."
 }
+variable "kms_key_self_link" {
+  description = "Name of the KMS key to be used for encryption."
+  type        = string
+}
